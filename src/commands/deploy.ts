@@ -102,6 +102,7 @@ export default class Deploy extends Command {
         cli.log(ui.error(upload_response.message));
       }
     } catch (error) {
+      process.exitCode = 1;
       const errorInfo = handleApiError(error, 'Deployment failed. Check your project files and try again.', {
         endpoint: `services/${selected_service}/deploy/`,
         serviceName: selected_service,
@@ -275,6 +276,7 @@ export default class Deploy extends Command {
       }
       return upload_response;
     } catch (error) {
+      process.exitCode = 1;
       const errorInfo = handleApiError(error, 'Deployment failed. Please check your project files and network connection.', {
         endpoint: `services/${selected_service}/deploy/`,
         serviceName: selected_service,

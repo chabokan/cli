@@ -16,7 +16,7 @@ import * as ui from './ui.js'
 import inquirer from 'inquirer'
 import type {CloudServerRef, ConfigFile, Service, WalletRef} from './types.js'
 
-import got, {Options} from 'got'
+import gotClient, {Options} from 'got'
 import * as https from 'node:https'
 
 
@@ -30,7 +30,7 @@ export default abstract class BaseCommand extends Command {
     headers: {},
     timeout: REQUEST_TIMEOUT,
   };
-  got = got.extend();
+  got = gotClient.extend();
 
   async read_config(): Promise<ConfigFile> {
     return read_config_file();
@@ -44,17 +44,17 @@ export default abstract class BaseCommand extends Command {
     return get_all_services(filter, this.axiosConfig);
   }
 
-  /**
-   * Returns true when an account is logged in. Otherwise prints a consistent
-   * message telling the user how to fix it and returns false, so callers can
-   * simply `if (!(await this.require_login())) return`.
-   */
+  private getProfileKey(config: ConfigFile): string | undefined {
+    const profile = config.users[config.default_user];
+    if (profile?.apiUrl === BASE_API_URL && profile.token?.startsWith('hub_')) {
+      return profile.token;
+    }
+    return undefined;
+  }
+
   async require_login(): Promise<boolean> {
-    const config_json = await this.read_config();
-    if (isEmptyObject(config_json.users) || Object.keys(config_json.users).length === 0) {
-      this.log(ui.error('You are not logged in.'));
-      this.log(ui.hint(`Run ${ui.cmd('chabok login')} to sign in with your email, or ${ui.cmd('chabok login -t <token>')} to use an API token`));
-      return false;
+    if (!this.getProfileKey(await this.read_config())) {
+      this.error('Create an API key in the panel for this API address with account:read, then run chabok login.', {exit: 1});
     }
     return true;
   }
@@ -238,20 +238,19 @@ export default abstract class BaseCommand extends Command {
     const config_json = read_config_file();
 
     if (isEmptyObject(config_json) || isEmptyObject(config_json.users)) {
-      this.got = got.extend(gotConfig);
+      this.got = gotClient.extend(gotConfig);
       return;
     }
 
-    const defaultUser = config_json.default_user;
-    const token = defaultUser && config_json.users[defaultUser]?.token;
+    const token = this.getProfileKey(config_json);
 
     if (token) {
       if (!this.axiosConfig.headers) {
         this.axiosConfig.headers = {};
       }
-      this.axiosConfig.headers.Authorization = `Token ${token}`;
-      gotConfig.headers = {Authorization: `Token ${token}`};
+      this.axiosConfig.headers.Authorization = `Bearer ${token}`;
+      gotConfig.headers = {Authorization: `Bearer ${token}`};
     }
-    this.got = got.extend(gotConfig)
+    this.got = gotClient.extend(gotConfig)
   }
 }

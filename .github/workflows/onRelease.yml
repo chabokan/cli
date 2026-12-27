@@ -1,18 +1,40 @@
-name: publish
+name: Publish to npm
 
 on:
   release:
     types: [released]
 
+permissions:
+  contents: read
+
 jobs:
   publish:
+    if: github.repository == 'chabokan/cli'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: latest
-      - run: npm install
-      - uses: JS-DevTools/npm-publish@19c28f1ef146469e409470805ea4279d47c3d35c
-        with:
-          token: ${{ secrets.NPM_TOKEN }}
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Verify release tag and production Hub
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+          node .github/check-hub.mjs
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Pack and verify CLI
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          npm install --prefix "$RUNNER_TEMP/smoke" "$RUNNER_TEMP"/*.tgz
+          "$RUNNER_TEMP/smoke/node_modules/.bin/chabok" --version
+          "$RUNNER_TEMP/smoke/node_modules/.bin/chabok" login --help
+      - name: Publish the verified package
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          : "${NODE_AUTH_TOKEN:?Set NPM_TOKEN with package publish access}"
+          npm publish "$RUNNER_TEMP"/*.tgz --access public --ignore-scripts

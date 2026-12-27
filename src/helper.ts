@@ -7,7 +7,7 @@ import type {Ignore} from 'ignore';
 import boxen from 'boxen';
 import chalk from 'chalk';
 import semver from 'semver';
-import type {ConfigFile, Service, ServicesResponse, ServiceData, ErrorInfo, ErrorContext} from './types.js';
+import type {UserConfig, ConfigFile, Service, ServicesResponse, ServiceData, ErrorInfo, ErrorContext} from './types.js';
 
 // The config file holds plain-text API tokens, so it must stay owner-only.
 const CONFIG_FILE_MODE = 0o600;
@@ -88,7 +88,7 @@ export function read_config_file(): ConfigFile {
     const parsed = JSON.parse(fileContent);
     if (isObject(parsed) && 'users' in parsed && 'default_user' in parsed) {
       config_json = {
-        users: (parsed.users as Record<string, {token: string}>) || {},
+        users: (parsed.users as Record<string, UserConfig>) || {},
         default_user: String(parsed.default_user || "")
       };
     }
@@ -503,6 +503,7 @@ export function handleApiError(
 }
 
 export function logErrorDetails(errorInfo: ErrorInfo, command: {log: (msg: string) => void}): void {
+  if (errorInfo.status === 401 || errorInfo.status === 403) process.exitCode = 1;
   if (!isDebug()) {
     return;
   }

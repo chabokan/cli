@@ -7,6 +7,7 @@ export interface ConfigFile {
 
 export interface UserConfig {
   token: string;
+  apiUrl?: string;
 }
 
 /**
@@ -25,11 +26,6 @@ export interface ApiResponse<T = unknown> {
   data?: T;
   message?: string;
   [key: string]: unknown;
-}
-
-export interface LoginResponse {
-  success: boolean;
-  token?: string;
 }
 
 export interface UserInfo {

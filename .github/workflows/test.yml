@@ -1,8 +1,14 @@
 name: tests
 on:
   push:
-    branches-ignore: [main]
+    branches-ignore: [master]
+  pull_request:
+    branches: [master]
+  workflow_call:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   unit-tests:
@@ -14,10 +20,14 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node_version }}
           cache: npm
-      - run: npm install
+      - run: npm ci
       - run: npm run build
+      - name: Generate the command manifest used in the published CLI
+        run: npm exec --offline -- oclif manifest
       - run: npm run test

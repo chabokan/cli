@@ -1,0 +1,50 @@
+name: Create GitHub release
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency: cli-release
+
+jobs:
+  tests:
+    uses: ./.github/workflows/test.yml
+
+  release:
+    if: github.repository == 'chabokan/cli'
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check release tag
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$tag" <<< "$tags"; then
+            echo "Tag $tag already exists. Skipping release."
+          else
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check production Hub authentication
+        if: steps.version.outputs.tag
+        run: node .github/check-hub.mjs
+      - name: Release the tested commit
+        if: steps.version.outputs.tag
+        env:
+          # A custom token triggers the downstream release event for npm.
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          : "${GH_TOKEN:?Set GH_TOKEN with repository contents write access}"
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
