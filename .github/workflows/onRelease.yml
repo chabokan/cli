@@ -31,7 +31,7 @@ jobs:
           npm pack --pack-destination "$RUNNER_TEMP"
           npm install --prefix "$RUNNER_TEMP/smoke" "$RUNNER_TEMP"/*.tgz
           "$RUNNER_TEMP/smoke/node_modules/.bin/chabok" --version
-          "$RUNNER_TEMP/smoke/node_modules/.bin/chabok" login --help
+          "$RUNNER_TEMP/smoke/node_modules/.bin/chabok" login --help | grep -F 'CHABOK_API_KEY'
       - name: Publish the verified package
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

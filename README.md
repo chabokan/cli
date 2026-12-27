@@ -62,7 +62,7 @@ $ npm install -g @chabokan.net/cli
 $ chabok COMMAND
 running command...
 $ chabok (--version|-v)
-@chabokan.net/cli/0.10.0 linux-x64 node-v24.22.1
+@chabokan.net/cli/0.10.1 darwin-arm64 node-v22.23.2
 $ chabok --help [COMMAND]
 USAGE
   $ chabok COMMAND
@@ -145,7 +145,7 @@ EXAMPLES
     $ chabok account info
 ```
 
-_See code: [src/commands/account/info.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/account/info.ts)_
+_See code: [src/commands/account/info.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/account/info.ts)_
 
 ## `chabok account list`
 
@@ -167,7 +167,7 @@ EXAMPLES
     $ chabok account list
 ```
 
-_See code: [src/commands/account/list.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/account/list.ts)_
+_See code: [src/commands/account/list.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/account/list.ts)_
 
 ## `chabok account remove`
 
@@ -189,7 +189,7 @@ EXAMPLES
     $ chabok account remove
 ```
 
-_See code: [src/commands/account/remove.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/account/remove.ts)_
+_See code: [src/commands/account/remove.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/account/remove.ts)_
 
 ## `chabok account use`
 
@@ -216,7 +216,7 @@ EXAMPLES
     $ chabok account use --user me@example.com
 ```
 
-_See code: [src/commands/account/use.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/account/use.ts)_
+_See code: [src/commands/account/use.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/account/use.ts)_
 
 ## `chabok autocomplete [SHELL]`
 
@@ -275,7 +275,7 @@ EXAMPLES
     $ chabok cloudserver create --hostname my-vps
 ```
 
-_See code: [src/commands/cloudserver/create.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/cloudserver/create.ts)_
+_See code: [src/commands/cloudserver/create.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/cloudserver/create.ts)_
 
 ## `chabok cloudserver delete`
 
@@ -303,7 +303,7 @@ EXAMPLES
     $ chabok cloudserver delete --hostname my-vps --yes
 ```
 
-_See code: [src/commands/cloudserver/delete.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/cloudserver/delete.ts)_
+_See code: [src/commands/cloudserver/delete.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/cloudserver/delete.ts)_
 
 ## `chabok cloudserver list`
 
@@ -325,7 +325,7 @@ EXAMPLES
     $ chabok cloudserver list
 ```
 
-_See code: [src/commands/cloudserver/list.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/cloudserver/list.ts)_
+_See code: [src/commands/cloudserver/list.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/cloudserver/list.ts)_
 
 ## `chabok cloudserver restart`
 
@@ -352,7 +352,7 @@ EXAMPLES
     $ chabok cloudserver restart --hostname my-vps
 ```
 
-_See code: [src/commands/cloudserver/restart.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/cloudserver/restart.ts)_
+_See code: [src/commands/cloudserver/restart.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/cloudserver/restart.ts)_
 
 ## `chabok cloudserver start`
 
@@ -379,7 +379,7 @@ EXAMPLES
     $ chabok cloudserver start --hostname my-vps
 ```
 
-_See code: [src/commands/cloudserver/start.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/cloudserver/start.ts)_
+_See code: [src/commands/cloudserver/start.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/cloudserver/start.ts)_
 
 ## `chabok cloudserver stop`
 
@@ -406,7 +406,7 @@ EXAMPLES
     $ chabok cloudserver stop --hostname my-vps
 ```
 
-_See code: [src/commands/cloudserver/stop.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/cloudserver/stop.ts)_
+_See code: [src/commands/cloudserver/stop.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/cloudserver/stop.ts)_
 
 ## `chabok deploy`
 
@@ -446,7 +446,7 @@ EXAMPLES
     CHABOK_DEBUG=true chabok deploy -s my-app
 ```
 
-_See code: [src/commands/deploy.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/deploy.ts)_
+_See code: [src/commands/deploy.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/deploy.ts)_
 
 ## `chabok help [COMMAND]`
 
@@ -484,7 +484,7 @@ DESCRIPTION
   sign in with an API key from the panel
 ```
 
-_See code: [src/commands/login.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/login.ts)_
+_See code: [src/commands/login.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/login.ts)_
 
 ## `chabok plugins`
 
@@ -802,7 +802,7 @@ EXAMPLES
     $ chabok service domain add -s my-app -d www.example.com
 ```
 
-_See code: [src/commands/service/domain/add.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/service/domain/add.ts)_
+_See code: [src/commands/service/domain/add.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/service/domain/add.ts)_
 
 ## `chabok service domain remove`
 
@@ -830,7 +830,7 @@ EXAMPLES
     $ chabok service domain remove -s my-app -d www.example.com
 ```
 
-_See code: [src/commands/service/domain/remove.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/service/domain/remove.ts)_
+_See code: [src/commands/service/domain/remove.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/service/domain/remove.ts)_
 
 ## `chabok service list`
 
@@ -856,7 +856,7 @@ EXAMPLES
     $ chabok account use -u me@example.com && chabok service list
 ```
 
-_See code: [src/commands/service/list.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/service/list.ts)_
+_See code: [src/commands/service/list.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/service/list.ts)_
 
 ## `chabok service logs`
 
@@ -891,7 +891,7 @@ EXAMPLES
     $ chabok service logs -s my-app > my-app.log
 ```
 
-_See code: [src/commands/service/logs.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/service/logs.ts)_
+_See code: [src/commands/service/logs.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/service/logs.ts)_
 
 ## `chabok service resize`
 
@@ -925,7 +925,7 @@ EXAMPLES
     $ chabok service resize -s my-app --ram 4
 ```
 
-_See code: [src/commands/service/resize.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/service/resize.ts)_
+_See code: [src/commands/service/resize.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/service/resize.ts)_
 
 ## `chabok service restart`
 
@@ -956,7 +956,7 @@ EXAMPLES
     $ chabok service restart -s my-app && chabok service logs -s my-app
 ```
 
-_See code: [src/commands/service/restart.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/service/restart.ts)_
+_See code: [src/commands/service/restart.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/service/restart.ts)_
 
 ## `chabok service start`
 
@@ -987,7 +987,7 @@ EXAMPLES
     $ chabok service start -s my-app
 ```
 
-_See code: [src/commands/service/start.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/service/start.ts)_
+_See code: [src/commands/service/start.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/service/start.ts)_
 
 ## `chabok service stop`
 
@@ -1018,7 +1018,7 @@ EXAMPLES
     $ chabok service stop -s my-app
 ```
 
-_See code: [src/commands/service/stop.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/service/stop.ts)_
+_See code: [src/commands/service/stop.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/service/stop.ts)_
 
 ## `chabok version`
 
@@ -1060,5 +1060,5 @@ EXAMPLES
     $ chabok wallet list
 ```
 
-_See code: [src/commands/wallet/list.ts](https://github.com/chabokan/cli/blob/v0.10.0/src/commands/wallet/list.ts)_
+_See code: [src/commands/wallet/list.ts](https://github.com/chabokan/cli/blob/v0.10.1/src/commands/wallet/list.ts)_
 <!-- commandsstop -->
